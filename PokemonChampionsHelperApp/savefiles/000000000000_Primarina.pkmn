@@ -1,0 +1,21 @@
+{
+  "Natdexnumber": 730,
+  "Nickname": "Primarina",
+  "Type1": "Water",
+  "Type2": "Fairy",
+  "CurrentAbility": "Liquid Voice",
+  "Nature": "Modest",
+  "HpEV": 32,
+  "AtkEV": 0,
+  "DefEV": 1,
+  "SpAtkEV": 32,
+  "SpDefEV": 1,
+  "SpdEV": 0,
+  "Moves": [
+    "Hyper Voice",
+    "Moonblast",
+    "Haze",
+    "Protect"
+  ],
+  "HeldItem": "Throat Spray"
+}

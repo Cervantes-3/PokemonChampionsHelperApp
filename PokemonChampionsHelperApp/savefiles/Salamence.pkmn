@@ -1,0 +1,20 @@
+{
+  "Name": "Salamence",
+  "Type1": "Dragon",
+  "Type2": "Flying",
+  "CurrentAbility": "Intimidate",
+  "Nature": "Jolly",
+  "HeldItem": "Salamencite",
+  "HpEV": 0,
+  "AtkEV": 32,
+  "DefEV": 1,
+  "SpAtkEV": 0,
+  "SpDefEV": 1,
+  "SpdEV": 32,
+  "Moves": [
+    "Dragon Claw",
+    "Double-Edge",
+    "Tailwind",
+    "Protect"
+  ]
+}

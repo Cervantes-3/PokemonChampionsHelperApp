@@ -1,0 +1,22 @@
+{
+  "Natdexnumber": 887,
+  "Nickname": "Dragapult",
+  "Type1": "Dragon",
+  "Type2": "Ghost",
+  "CurrentAbility": "Clear Body",
+  "Gender": "Female",
+  "Nature": "Jolly",
+  "HeldItem": "Life Orb",
+  "HpEV": 0,
+  "AtkEV": 32,
+  "DefEV": 1,
+  "SpAtkEV": 0,
+  "SpDefEV": 1,
+  "SpdEV": 32,
+  "Moves": [
+    "Dragon Darts",
+    "Phantom Force",
+    "Dragon Dance",
+    "Protect"
+  ]
+}

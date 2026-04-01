@@ -1,0 +1,21 @@
+{
+  "Natdexnumber": 591,
+  "Nickname": "Amoonguss",
+  "Type1": "Grass",
+  "Type2": "Poison",
+  "CurrentAbility": "Regenerator",
+  "Nature": "Bold",
+  "HeldItem": "Rocky Helmet",
+  "HpEV": 32,
+  "AtkEV": 0,
+  "DefEV": 17,
+  "SpAtkEV": 1,
+  "SpDefEV": 16,
+  "SpdEV": 0,
+  "Moves": [
+    "Pollen Puff",
+    "Spore",
+    "Rage Powder",
+    "Protect"
+  ]
+}

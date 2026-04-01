@@ -1,0 +1,22 @@
+{
+  "Natdexnumber": 983,
+  "Nickname": "Kingambit",
+  "Type1": "Dark",
+  "Type2": "Steel",
+  "CurrentAbility": "Defiant",
+  "Gender": "Male",
+  "Nature": "Adamant",
+  "HeldItem": "Black Glasses",
+  "HpEV": 32,
+  "AtkEV": 32,
+  "DefEV": 1,
+  "SpAtkEV": 0,
+  "SpDefEV": 1,
+  "SpdEV": 0,
+  "Moves": [
+    "Iron Head",
+    "Kowtow Cleave",
+    "Sucker Punch",
+    "Protect"
+  ]
+}

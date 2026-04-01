@@ -1,0 +1,1101 @@
+﻿@page "/Training"
+@page "/Training/{memberID}"
+@rendermode InteractiveServer
+@using System.Linq
+@using System.Text.Json
+@using System.IO
+@using System.Net.Http
+@using System.Text
+
+<PageTitle>Training</PageTitle>
+
+<style>
+    
+</style>
+
+<div class="container mt-5">
+    <div class="row mb-4">
+        @{
+            string type1url = $"icons/type/{type1.ToLower()}.svg";
+            string type2url = $"icons/type/{type2.ToLower()}.svg";
+            string idstring = ID.ToString();
+            if (ID < 10)
+            {
+                idstring = "000" + idstring;
+            }
+            else if (ID < 100)
+            {
+                idstring = "00" + idstring;
+            }
+            else if (ID < 1000)
+            {
+                idstring = "0" + idstring;
+            }
+            string iconurl = $"icons/pokemon/icon" + idstring + "_f00_s0.png";
+        }
+
+        <h1 class="pokemon-header"><img src=@iconurl width="120" /> @name <img src="@type1url" width="60" /> <img src="@type2url" width="60" /></h1>
+        <h5 class="pokemon-header">@heldItem</h5>
+    </div>
+
+    <!-- First Row: Two Cards -->
+    <div class="row mb-4">
+        <!-- Card 1: Stat Points -->
+        <div class="col-lg-6 mb-3">
+            <div class="card pokemon-card h-100">
+                <div class="card-header">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h5 class="mb-0">Stat Points</h5>
+                        <span style="font-size: 0.9rem; font-weight: bold;">@(_hpEV + _atkEV + _defEV + _spAtkEV + _spDefEV + _spdEV)/66</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- HP Row -->
+                    <button type="button" class="stat-row @GetNatureClass(natureHP)" @onclick="@((e) => HandleStatClick("HP", hpEV))">
+                        <img src="icons/ui/hpicon.png" alt="HP" />
+                        <span class="stat-label">HP</span>
+                        <span class="stat-value">
+                            @if (natureHP > 1.0)
+                            {
+                                <span class="nature-arrow">⬆⬆</span>
+                            }
+                            else if (natureHP < 1.0)
+                            {
+                                <span class="nature-arrow">⬇⬇</span>
+                            }
+                            @calculatedHP
+                        </span>
+                        <div class="stat-bar-container">
+                            <div class="stat-bar-filled" style="width: @((hpEV / 32.0) * 100)%"></div>
+                        </div>
+                        <span class="stat-ev-display">@hpEV</span>
+                    </button>
+
+                    <!-- Attack Row -->
+                    <button type="button" class="stat-row @GetNatureClass(natureAttack)" @onclick="@((e) => HandleStatClick("Attack", atkEV))">
+                        <img src="icons/ui/atkicon.png" alt="Attack" />
+                        <span class="stat-label">Attack</span>
+                        <span class="stat-value">
+                            @if (natureAttack > 1.0)
+                            {
+                                <span class="nature-arrow">⬆⬆</span>
+                            }
+                            else if (natureAttack < 1.0)
+                            {
+                                <span class="nature-arrow">⬇⬇</span>
+                            }
+                            @calculatedAttack
+                        </span>
+                        <div class="stat-bar-container">
+                            <div class="stat-bar-filled" style="width: @((atkEV / 32.0) * 100)%"></div>
+                        </div>
+                        <span class="stat-ev-display">@atkEV</span>
+                    </button>
+
+                    <!-- Defense Row -->
+                    <button type="button" class="stat-row @GetNatureClass(natureDefense)" @onclick="@((e) => HandleStatClick("Defense", defEV))">
+                        <img src="icons/ui/deficon.png" alt="Defense" />
+                        <span class="stat-label">Defense</span>
+                        <span class="stat-value">
+                            @if (natureDefense > 1.0)
+                            {
+                                <span class="nature-arrow">⬆⬆</span>
+                            }
+                            else if (natureDefense < 1.0)
+                            {
+                                <span class="nature-arrow">⬇⬇</span>
+                            }
+                            @calculatedDefense
+                        </span>
+                        <div class="stat-bar-container">
+                            <div class="stat-bar-filled" style="width: @((defEV / 32.0) * 100)%"></div>
+                        </div>
+                        <span class="stat-ev-display">@defEV</span>
+                    </button>
+
+                    <!-- Sp. Atk Row -->
+                    <button type="button" class="stat-row @GetNatureClass(natureSpAtk)" @onclick="@((e) => HandleStatClick("Sp. Atk", spAtkEV))">
+                        <img src="icons/ui/spatk.png" alt="Sp. Atk" />
+                        <span class="stat-label">Sp. Atk</span>
+                        <span class="stat-value">
+                            @if (natureSpAtk > 1.0)
+                            {
+                                <span class="nature-arrow">⬆⬆</span>
+                            }
+                            else if (natureSpAtk < 1.0)
+                            {
+                                <span class="nature-arrow">⬇⬇</span>
+                            }
+                            @calculatedSpAtk
+                        </span>
+                        <div class="stat-bar-container">
+                            <div class="stat-bar-filled" style="width: @((spAtkEV / 32.0) * 100)%"></div>
+                        </div>
+                        <span class="stat-ev-display">@spAtkEV</span>
+                    </button>
+
+                    <!-- Sp. Def Row -->
+                    <button type="button" class="stat-row @GetNatureClass(natureSpDef)" @onclick="@((e) => HandleStatClick("Sp. Def", spDefEV))">
+                        <img src="icons/ui/spdef.png" alt="Sp. Def" />
+                        <span class="stat-label">Sp. Def</span>
+                        <span class="stat-value">
+                            @if (natureSpDef > 1.0)
+                            {
+                                <span class="nature-arrow">⬆⬆</span>
+                            }
+                            else if (natureSpDef < 1.0)
+                            {
+                                <span class="nature-arrow">⬇⬇</span>
+                            }
+                            @calculatedSpDef
+                        </span>
+                        <div class="stat-bar-container">
+                            <div class="stat-bar-filled" style="width: @((spDefEV / 32.0) * 100)%"></div>
+                        </div>
+                        <span class="stat-ev-display">@spDefEV</span>
+                    </button>
+
+                    <!-- Speed Row -->
+                    <button type="button" class="stat-row @GetNatureClass(natureSpeed)" @onclick="@((e) => HandleStatClick("Speed", spdEV))">
+                        <img src="icons/ui/spdicon.png" alt="Speed" />
+                        <span class="stat-label">Speed</span>
+                        <span class="stat-value">
+                            @if (natureSpeed > 1.0)
+                            {
+                                <span class="nature-arrow">⬆⬆</span>
+                            }
+                            else if (natureSpeed < 1.0)
+                            {
+                                <span class="nature-arrow">⬇⬇</span>
+                            }
+                            @calculatedSpeed
+                        </span>
+                        <div class="stat-bar-container">
+                            <div class="stat-bar-filled" style="width: @((spdEV / 32.0) * 100)%"></div>
+                        </div>
+                        <span class="stat-ev-display">@spdEV</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2: Moves -->
+        <div class="col-lg-6 mb-3">
+            <div class="card pokemon-card h-100">
+                <div class="card-header">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h5 class="mb-0">Moves</h5>
+                    </div>
+                </div>
+                <div class="card-body">
+                    @{
+                        foreach (var move in moves)
+                        {
+                            Move move1 = MoveDex.MoveDetails.Where(m => m.Name == move).FirstOrDefault();
+                            if (move1.Type == "Normal")
+                            {
+                                if (currentAbility == "Pixilate")
+                                {
+                                    move1.Type = "Fairy";
+                                }
+                                if (currentAbility == "Refrigerate")
+                                {
+                                    move1.Type = "Ice";
+                                }
+                                if (currentAbility == "Aerialate")
+                                {
+                                    move1.Type = "Flying";
+                                }
+                                if (currentAbility == "Galvanize")
+                                {
+                                    move1.Type = "Electric";
+                                }
+                                if (currentAbility == "Dragonize")
+                                {
+                                    move1.Type = "Dragon";
+                                }
+                            }
+
+                            if (move1.Tags.Contains("sound"))
+                            {
+                                if (currentAbility == "Liquid Voice")
+                                {
+                                    move1.Type = "Water";
+                                }
+                            }
+                            <div class="move-row">
+                                <div class="move-type-icon"><img src=@($"icons/type/{move1.Type.ToLower()}.svg") width="35" /></div>
+                                <span class="move-name">@move</span>
+                                <span class="move-pp">@move1.Powerpoints PP</span>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Second Row: Two Cards -->
+    <div class="row">
+        <!-- Card 3: Stat Alignment -->
+        <div class="col-lg-6 mb-3">
+            <div class="card pokemon-card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Stat Alignment</h5>
+                </div>
+                <div class="card-body stat-alignment-card">
+                    <div class="center-display clickable" @onclick="OpenNatureModal">
+                        @nature
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 4: Ability -->
+        <div class="col-lg-6 mb-3">
+            <div class="card pokemon-card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Ability</h5>
+                </div>
+                <div class="card-body ability-card">
+                    <div class="center-display clickable" @onclick="OpenAbilityModal">
+                        @currentAbility
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Save Button -->
+    <div class="row">
+        <div class="col-lg-12 mb-12">
+            <div class="card pokemon-card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Save Changes</h5>
+                </div>
+                <div class="card-body stat-alignment-card">
+                    <div class="center-display clickable" @onclick="OpenSaveConfirmationModal">
+                        Save
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+@if (showToast)
+{
+    <div class="toast-container">
+        <div class="toast show">
+            <span class="toast-icon">✓</span>
+            <span class="toast-message">@toastMessage</span>
+        </div>
+    </div>
+}
+
+<!-- Nature Selection Modal -->
+@if (showNatureModal)
+{
+    <div class="modal-overlay" @onclick="CloseNatureModal">
+        <div class="modal-content" @onclick:stopPropagation="true">
+            <div class="modal-header">Select Nature</div>
+            <table class="nature-table">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>⬇⬇ Attack</th>
+                        <th>⬇⬇ Defense</th>
+                        <th>⬇⬇ Sp. Atk</th>
+                        <th>⬇⬇ Sp. Def</th>
+                        <th>⬇⬇ Speed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int boostIdx = 0; boostIdx < 5; boostIdx++)
+                    {
+                        <tr>
+                            <th>
+                                ⬆⬆ @GetStatName(boostIdx)
+                            </th>
+                            @for (int reduceIdx = 0; reduceIdx < 5; reduceIdx++)
+                            {
+                                <td>
+                                    @{
+                                        var natureInCell = FindNatureByBoostReduce(boostIdx, reduceIdx);
+                                        if (natureInCell != null)
+                                        {
+                                            <button class="nature-button @(tempSelectedNature == natureInCell.Name ? "selected" : "")" 
+                                                    @onclick="@(() => SelectNature(natureInCell.Name))"
+                                                    @onclick:stopPropagation="true">
+                                                @natureInCell.Name
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <button class="nature-button" disabled></button>
+                                        }
+                                    }
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <div class="modal-buttons">
+                <button class="modal-button modal-button-cancel" @onclick="CloseNatureModal" @onclick:stopPropagation="true">Cancel</button>
+                <button class="modal-button modal-button-save" @onclick="SaveNature" @onclick:stopPropagation="true">Save</button>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Ability Selection Modal -->
+@if (showAbilityModal)
+{
+    <div class="modal-overlay" @onclick="CloseAbilityModal">
+        <div class="modal-content" @onclick:stopPropagation="true">
+            <div class="modal-header">Select Ability</div>
+            <div class="ability-grid">
+                @foreach (var ability in GetUniqueAbilities())
+                {
+                    <button class="ability-button @(tempSelectedAbility == ability ? "selected" : "")" 
+                            @onclick="@(() => SelectAbility(ability))"
+                            @onclick:stopPropagation="true">
+                        @ability
+                    </button>
+                }
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-button modal-button-cancel" @onclick="CloseAbilityModal" @onclick:stopPropagation="true">Cancel</button>
+                <button class="modal-button modal-button-save" @onclick="SaveAbility" @onclick:stopPropagation="true">Save</button>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Save Confirmation Modal -->
+@if (showSaveConfirmationModal)
+{
+    <div class="modal-overlay" @onclick="CloseSaveConfirmationModal">
+        <div class="modal-content" @onclick:stopPropagation="true">
+            <div class="modal-header">Save Configuration</div>
+            <div style="text-align: center; margin-bottom: 1.5rem; color: var(--dark-blue); font-size: 1rem;">
+                Are you sure you want to save the current Pokémon configuration?
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-button modal-button-cancel" @onclick="CloseSaveConfirmationModal" @onclick:stopPropagation="true">Cancel</button>
+                <button class="modal-button modal-button-save" @onclick="ConfirmSave" @onclick:stopPropagation="true">Save</button>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- EV Modal -->
+@if (showModal)
+{
+    <div class="modal-overlay" @onclick="CloseModal">
+        <div class="modal-content" @onclick:stopPropagation="true">
+            <div class="modal-header">Edit @selectedStatName</div>
+            <div class="modal-slider-container">
+                <button class="modal-button-control" 
+                        @onclick="DecrementEV" 
+                        @onmousedown="@(() => StartDecrementHold())" 
+                        @onmouseup="@(() => StopHold())"
+                        @onmouseleave="@(() => StopHold())"
+                        disabled="@IsDecrementDisabled()">←</button>
+                <div class="modal-progress-bar-container">
+                    <div class="modal-progress-bar-filled" style="width: @((tempSliderValue / 32.0) * 100)%"></div>
+                </div>
+                <button class="modal-button-control" 
+                        @onclick="IncrementEV" 
+                        @onmousedown="@(() => StartIncrementHold())" 
+                        @onmouseup="@(() => StopHold())"
+                        @onmouseleave="@(() => StopHold())"
+                        disabled="@IsIncrementDisabled()">→</button>
+            </div>
+            <div class="modal-value-display">@tempSliderValue / 32</div>
+            <div class="modal-buttons">
+                <button class="modal-button modal-button-cancel" @onclick="CloseModal">Cancel</button>
+                <button class="modal-button modal-button-save" @onclick="SaveEVValue">Save</button>
+            </div>
+        </div>
+    </div>
+}
+
+@if (showMoveModal)
+{
+    <div class="modal-overlay" @onclick="CloseMoveModal">
+        <div class="modal-content" @onclick:stopPropagation="true">
+            <div class="modal-header">Edit Moves</div>
+        </div>
+        <div>
+            Move 1
+        </div>
+        <div class="modal-buttons">
+            <button class="modal-button modal-button-cancel" @onclick="CloseMoveModal">Cancel</button>
+        </div>
+    </div>
+}
+
+@code {
+    public class PokemonSaveData
+    {
+        public int Natdexnumber { get; set; }
+        public string Nickname { get; set; }
+        public string Type1 { get; set; }
+        public string Type2 { get; set; }
+        public string CurrentAbility { get; set; }
+        public string Nature { get; set; }
+        public int HpEV { get; set; }
+        public int AtkEV { get; set; }
+        public int DefEV { get; set; }
+        public int SpAtkEV { get; set; }
+        public int SpDefEV { get; set; }
+        public int SpdEV { get; set; }
+        public List<string> Moves { get; set; } = new();
+        public string HeldItem { get; set; }
+    }
+
+    [Parameter]
+    public string memberID { get; set; }
+
+    List<Nature> natures = new List<Nature>();
+    int baseHP = 95;
+    int baseAttack = 115;
+    int baseDefense = 90;
+    int baseSpAtk = 80;
+    int baseSpDef = 90;
+    int baseSpeed = 60;
+    int calculatedHP = 0;
+    int calculatedAttack = 0;
+    int calculatedDefense = 0;
+    int calculatedSpAtk = 0;
+    int calculatedSpDef = 0;
+    int calculatedSpeed = 0;
+    string ability1 = "Blaze";
+    string ability2 = "Blaze";
+    string abilityHidden = "Intimidate";
+    string currentAbility = "Intimidate";
+    string type1 = "Fire";
+    string type2 = "Dark";
+    string name = "Incineroar";
+    int _hpEV = 0;
+    int _atkEV = 0;
+    int _defEV = 0;
+    int _spAtkEV = 0;
+    int _spDefEV = 0;
+    int _spdEV = 0;
+    const int MAX_TOTAL_EV = 66;
+    List<string> moves = new() { "Fake Out", "Flare Blitz", "Parting Shot", "Darkest Lariat" };
+    public int ID;
+    string heldItem = "";
+
+    // Modal state
+    bool showModal = false;
+    string selectedStatName = "";
+    string selectedStatType = "";
+    int tempSliderValue = 0;
+    bool isHolding = false;
+    bool isIncrementMode = false;
+    System.Threading.Timer? holdTimer = null;
+    bool showNatureModal = false;
+    string tempSelectedNature = "";
+    int tempNatureHP = 1;
+    int tempNatureAttack = 1;
+    int tempNatureDefense = 1;
+    int tempNatureSpAtk = 1;
+    int tempNatureSpDef = 1;
+    int tempNatureSpeed = 1;
+    bool showAbilityModal = false;
+    string tempSelectedAbility = "";
+    bool showSaveConfirmationModal = false;
+    bool showToast = false;
+    string toastMessage = "";
+    System.Threading.Timer? toastTimer = null;
+    bool isExporting = false;
+    int exportProgress = 0;
+    private HttpClient _httpClient = new();
+    bool showMoveModal = false;
+
+    int hpEV
+    {
+        get => _hpEV;
+        set
+        {
+            int newValue = ValidateEVValue(value, _atkEV, _defEV, _spAtkEV, _spDefEV, _spdEV);
+            if (_hpEV != newValue)
+            {
+                _hpEV = newValue;
+                UpdateStats();
+            }
+        }
+    }
+
+    int atkEV
+    {
+        get => _atkEV;
+        set
+        {
+            int newValue = ValidateEVValue(value, _hpEV, _defEV, _spAtkEV, _spDefEV, _spdEV);
+            if (_atkEV != newValue)
+            {
+                _atkEV = newValue;
+                UpdateStats();
+            }
+        }
+    }
+
+    int defEV
+    {
+        get => _defEV;
+        set
+        {
+            int newValue = ValidateEVValue(value, _hpEV, _atkEV, _spAtkEV, _spDefEV, _spdEV);
+            if (_defEV != newValue)
+            {
+                _defEV = newValue;
+                UpdateStats();
+            }
+        }
+    }
+
+    int spAtkEV
+    {
+        get => _spAtkEV;
+        set
+        {
+            int newValue = ValidateEVValue(value, _hpEV, _atkEV, _defEV, _spDefEV, _spdEV);
+            if (_spAtkEV != newValue)
+            {
+                _spAtkEV = newValue;
+                UpdateStats();
+            }
+        }
+    }
+
+    int spDefEV
+    {
+        get => _spDefEV;
+        set
+        {
+            int newValue = ValidateEVValue(value, _hpEV, _atkEV, _defEV, _spAtkEV, _spdEV);
+            if (_spDefEV != newValue)
+            {
+                _spDefEV = newValue;
+                UpdateStats();
+            }
+        }
+    }
+
+    int spdEV
+    {
+        get => _spdEV;
+        set
+        {
+            int newValue = ValidateEVValue(value, _hpEV, _atkEV, _defEV, _spAtkEV, _spDefEV);
+            if (_spdEV != newValue)
+            {
+                _spdEV = newValue;
+                UpdateStats();
+            }
+        }
+    }
+
+    double natureHP = 1.0;
+    double natureAttack = 1.0;
+    double natureDefense = 1.0;
+    double natureSpAtk = 0.9;
+    double natureSpDef = 1.1;
+    double natureSpeed = 1.0;
+    string nature = "Careful";
+
+    protected override void OnInitialized()
+    {
+        natures.Add(new Nature("Serious", 1.0, 1.0, 1.0, 1.0, 1.0));
+        natures.Add(new Nature("Lonely", 1.1, 0.9, 1.0, 1.0, 1.0));
+        natures.Add(new Nature("Adamant", 1.1, 1.0, 0.9, 1.0, 1.0));
+        natures.Add(new Nature("Naughty", 1.1, 1.0, 1.0, 0.9, 1.0));
+        natures.Add(new Nature("Brave", 1.1, 1.0, 1.0, 1.0, 0.9));
+        natures.Add(new Nature("Bold", 0.9, 1.1, 1.0, 1.0, 1.0));
+        natures.Add(new Nature("Impish", 1.0, 1.1, 0.9, 1.0, 1.0));
+        natures.Add(new Nature("Lax", 1.0, 1.1, 1.0, 0.9, 1.0));
+        natures.Add(new Nature("Relaxed", 1.0, 1.1, 1.0, 1.0, 0.9));
+        natures.Add(new Nature("Modest", 0.9, 1.0, 1.1, 1.0, 1.0));
+        natures.Add(new Nature("Mild", 1.0, 0.9, 1.1, 1.0, 1.0));
+        natures.Add(new Nature("Rash", 1.0, 1.0, 1.1, 0.9, 1.0));
+        natures.Add(new Nature("Quiet", 1.0, 1.0, 1.1, 1.0, 0.9));
+        natures.Add(new Nature("Calm", 0.9, 1.0, 1.0, 1.1, 1.0));
+        natures.Add(new Nature("Gentle", 1.0, 0.9, 1.0, 1.1, 1.0));
+        natures.Add(new Nature("Careful", 1.0, 1.0, 0.9, 1.1, 1.0));
+        natures.Add(new Nature("Sassy", 1.0, 1.0, 1.0, 1.1, 0.9));
+        natures.Add(new Nature("Timid", 0.9, 1.0, 1.0, 1.0, 1.1));
+        natures.Add(new Nature("Hasty", 1.0, 0.9, 1.0, 1.0, 1.1));
+        natures.Add(new Nature("Jolly", 1.0, 1.0, 0.9, 1.0, 1.1));
+        natures.Add(new Nature("Naive", 1.0, 1.0, 1.0, 0.9, 1.1));
+
+        LoadSaveFile(memberID);
+        UpdateStats();
+    }
+
+    private void LoadSaveFile(string memberID)
+    {
+        try
+        {
+            string appDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            string[] pkmnFiles = Directory.GetFiles(appDirectory, "*.pkmn");
+
+            if (pkmnFiles.Length > 0)
+            {
+                string firstFile = "savefiles/" + memberID + ".pkmn";
+                string jsonContent = File.ReadAllText(firstFile);
+                var saveData = JsonSerializer.Deserialize<PokemonSaveData>(jsonContent);
+
+                if (saveData != null)
+                {
+                    ID = saveData.Natdexnumber;
+                    name = saveData.Nickname;
+                    type1 = saveData.Type1;
+                    type2 = saveData.Type2;
+                    currentAbility = saveData.CurrentAbility;
+                    nature = saveData.Nature;
+                    _hpEV = saveData.HpEV;
+                    _atkEV = saveData.AtkEV;
+                    _defEV = saveData.DefEV;
+                    _spAtkEV = saveData.SpAtkEV;
+                    _spDefEV = saveData.SpDefEV;
+                    _spdEV = saveData.SpdEV;
+
+                    if (saveData.Moves != null && saveData.Moves.Count > 0)
+                    {
+                        moves = saveData.Moves;
+                    }
+
+                    var selectedNature = natures.FirstOrDefault(n => n.Name == nature);
+                    if (selectedNature != null)
+                    {
+                        natureAttack = selectedNature.AttackModifier;
+                        natureDefense = selectedNature.DefenseModifier;
+                        natureSpAtk = selectedNature.SpecialAttackModifier;
+                        natureSpDef = selectedNature.SpecialDefenseModifier;
+                        natureSpeed = selectedNature.SpeedModifier;
+                    }
+                }
+
+                baseHP = Pokedex.PokemonDetails.Where(p => p.NatDexNumber == ID).FirstOrDefault().BaseHP;
+                baseAttack = Pokedex.PokemonDetails.Where(p => p.NatDexNumber == ID).FirstOrDefault().BaseAttack;
+                baseDefense = Pokedex.PokemonDetails.Where(p => p.NatDexNumber == ID).FirstOrDefault().BaseDefense;
+                baseSpAtk = Pokedex.PokemonDetails.Where(p => p.NatDexNumber == ID).FirstOrDefault().BaseSpAttack;
+                baseSpDef = Pokedex.PokemonDetails.Where(p => p.NatDexNumber == ID).FirstOrDefault().BaseSpDefense;
+                baseSpeed = Pokedex.PokemonDetails.Where(p => p.NatDexNumber == ID).FirstOrDefault().BaseSpeed;
+                ability1 = Pokedex.PokemonDetails.Where(p => p.NatDexNumber == ID).FirstOrDefault().Ability1;
+                ability2 = Pokedex.PokemonDetails.Where(p => p.NatDexNumber == ID).FirstOrDefault().Ability2;
+                abilityHidden = Pokedex.PokemonDetails.Where(p => p.NatDexNumber == ID).FirstOrDefault().Ability3;
+                moves = saveData.Moves;
+                heldItem = saveData.HeldItem;
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading save file: {ex.Message}");
+        }
+    }
+
+    public void HandleStatClick(string statName, int currentValue)
+    {
+        Console.WriteLine($"HandleStatClick called: {statName}={currentValue}");
+        OpenModal(statName, currentValue);
+    }
+
+    public void OpenModal(string statName, int currentValue)
+    {
+        Console.WriteLine($"OpenModal called with: {statName}, {currentValue}");
+        selectedStatName = statName;
+        selectedStatType = statName;
+        tempSliderValue = currentValue;
+        showModal = true;
+        StateHasChanged();
+    }
+
+    public void CloseModal()
+    {
+        showModal = false;
+        selectedStatName = "";
+        selectedStatType = "";
+        tempSliderValue = 0;
+        StateHasChanged(); // Force re-render
+    }
+
+    public void MoveModal(string moveName)
+    {
+        showMoveModal = true;
+        StateHasChanged();
+    }
+
+    public void CloseMoveModal()
+    {
+        showMoveModal = false;
+        StateHasChanged();
+    }
+
+    public void SaveEVValue()
+    {
+        switch (selectedStatType)
+        {
+            case "HP":
+                hpEV = tempSliderValue;
+                break;
+            case "Attack":
+                atkEV = tempSliderValue;
+                break;
+            case "Defense":
+                defEV = tempSliderValue;
+                break;
+            case "Sp. Atk":
+                spAtkEV = tempSliderValue;
+                break;
+            case "Sp. Def":
+                spDefEV = tempSliderValue;
+                break;
+            case "Speed":
+                spdEV = tempSliderValue;
+                break;
+        }
+        CloseModal();
+    }
+
+    private int GetOtherEVsSum()
+    {
+        return selectedStatType switch
+        {
+            "HP" => _atkEV + _defEV + _spAtkEV + _spDefEV + _spdEV,
+            "Attack" => _hpEV + _defEV + _spAtkEV + _spDefEV + _spdEV,
+            "Defense" => _hpEV + _atkEV + _spAtkEV + _spDefEV + _spdEV,
+            "Sp. Atk" => _hpEV + _atkEV + _defEV + _spDefEV + _spdEV,
+            "Sp. Def" => _hpEV + _atkEV + _defEV + _spAtkEV + _spdEV,
+            "Speed" => _hpEV + _atkEV + _defEV + _spAtkEV + _spDefEV,
+            _ => 0
+        };
+    }
+
+    public void IncrementEV()
+    {
+        if (IsIncrementDisabled())
+            return;
+
+        tempSliderValue = Math.Min(32, tempSliderValue + 1);
+        StateHasChanged();
+    }
+
+    public void DecrementEV()
+    {
+        if (IsDecrementDisabled())
+            return;
+
+        tempSliderValue = Math.Max(0, tempSliderValue - 1);
+        StateHasChanged();
+    }
+
+    private bool IsIncrementDisabled()
+    {
+        if (tempSliderValue >= 32)
+            return true;
+
+        int otherEVsSum = GetOtherEVsSum();
+        return (tempSliderValue + 1 + otherEVsSum) > MAX_TOTAL_EV;
+    }
+
+    private bool IsDecrementDisabled()
+    {
+        return tempSliderValue <= 0;
+    }
+
+    public void StartIncrementHold()
+    {
+        if (IsIncrementDisabled())
+            return;
+
+        isHolding = true;
+        isIncrementMode = true;
+        holdTimer = new System.Threading.Timer(_ =>
+        {
+            if (isHolding && isIncrementMode)
+            {
+                InvokeAsync(async () =>
+                {
+                    IncrementEV();
+                });
+            }
+        }, null, 300, 50);
+    }
+
+    public void StartDecrementHold()
+    {
+        if (IsDecrementDisabled())
+            return;
+
+        isHolding = true;
+        isIncrementMode = false;
+        holdTimer = new System.Threading.Timer(_ =>
+        {
+            if (isHolding && !isIncrementMode)
+            {
+                InvokeAsync(async () =>
+                {
+                    DecrementEV();
+                });
+            }
+        }, null, 300, 50);
+    }
+
+    public void StopHold()
+    {
+        isHolding = false;
+        holdTimer?.Dispose();
+        holdTimer = null;
+    }
+
+    private int ValidateEVValue(int newValue, params int[] otherEVs)
+    {
+        int clampedValue = Math.Max(0, Math.Min(32, newValue));
+        int otherTotal = otherEVs.Sum();
+        int totalWithNew = clampedValue + otherTotal;
+        
+        if (totalWithNew > MAX_TOTAL_EV)
+        {
+            clampedValue = Math.Max(0, MAX_TOTAL_EV - otherTotal);
+        }
+        
+        return clampedValue;
+    }
+
+    private void UpdateStats()
+    {
+        calculatedHP = (int)Math.Round((double)(((2 * baseHP + 31) * 50) / 100) + 50 + 10, 0) + hpEV;
+        calculatedAttack = (int)Math.Round((double)((((2 * baseAttack + 31) * 50) / 100) + 5) * natureAttack, 0) + atkEV;
+        calculatedDefense = (int)Math.Round((double)((((2 * baseDefense + 31) * 50) / 100) + 5) * natureDefense, 0) + defEV;
+        calculatedSpAtk = (int)Math.Round((double)((((2 * baseSpAtk + 31) * 50) / 100) + 5) * natureSpAtk, 0) + spAtkEV;
+        calculatedSpDef = (int)Math.Round((double)((((2 * baseSpDef + 31) * 50) / 100) + 5) * natureSpDef, 0) + spDefEV;
+        calculatedSpeed = (int)Math.Round((double)((((2 * baseSpeed + 31) * 50) / 100) + 5) * natureSpeed, 0) + spdEV;
+    }
+
+    private string GetNatureClass(double natureModifier)
+    {
+        if (natureModifier > 1.0)
+            return "nature-boost";
+        else if (natureModifier < 1.0)
+            return "nature-reduce";
+        return "";
+    }
+
+    public void OpenNatureModal()
+    {
+        showNatureModal = true;
+        tempSelectedNature = nature;
+        StateHasChanged();
+    }
+
+    public void CloseNatureModal()
+    {
+        showNatureModal = false;
+        tempSelectedNature = "";
+        StateHasChanged();
+    }
+
+    public string GetStatName(int index)
+    {
+        return index switch
+        {
+            0 => "Attack",
+            1 => "Defense",
+            2 => "Sp. Atk",
+            3 => "Sp. Def",
+            4 => "Speed",
+            _ => ""
+        };
+    }
+
+    public Nature? FindNatureByBoostReduce(int boostIdx, int reduceIdx)
+    {
+        string boostStatName = GetStatName(boostIdx);
+        string reduceStatName = GetStatName(reduceIdx);
+
+        foreach (var n in natures)
+        {
+            double boostValue = boostStatName switch
+            {
+                "Attack" => n.AttackModifier,
+                "Defense" => n.DefenseModifier,
+                "Sp. Atk" => n.SpecialAttackModifier,
+                "Sp. Def" => n.SpecialDefenseModifier,
+                "Speed" => n.SpeedModifier,
+                _ => 1.0
+            };
+
+            double reduceValue = reduceStatName switch
+            {
+                "Attack" => n.AttackModifier,
+                "Defense" => n.DefenseModifier,
+                "Sp. Atk" => n.SpecialAttackModifier,
+                "Sp. Def" => n.SpecialDefenseModifier,
+                "Speed" => n.SpeedModifier,
+                _ => 1.0
+            };
+
+            // Handle Serious nature (all 1.0) - place at top-left
+            if (boostIdx == 0 && reduceIdx == 0 && boostValue == 1.0 && reduceValue == 1.0)
+            {
+                return n;
+            }
+
+            // Handle other natures - must have boost and reduce
+            if (boostIdx != reduceIdx && boostValue > 1.0 && reduceValue < 1.0)
+            {
+                return n;
+            }
+        }
+
+        return null;
+    }
+
+    public void SelectNature(string natureName)
+    {
+        var selectedNature = natures.FirstOrDefault(n => n.Name == natureName);
+        if (selectedNature != null)
+        {
+            tempSelectedNature = selectedNature.Name;
+            tempNatureAttack = (int)(selectedNature.AttackModifier * 10);
+            tempNatureDefense = (int)(selectedNature.DefenseModifier * 10);
+            tempNatureSpAtk = (int)(selectedNature.SpecialAttackModifier * 10);
+            tempNatureSpDef = (int)(selectedNature.SpecialDefenseModifier * 10);
+            tempNatureSpeed = (int)(selectedNature.SpeedModifier * 10);
+            StateHasChanged();
+        }
+    }
+
+    public void SaveNature()
+    {
+        var selectedNature = natures.FirstOrDefault(n => n.Name == tempSelectedNature);
+        if (selectedNature != null)
+        {
+            nature = selectedNature.Name;
+            natureAttack = selectedNature.AttackModifier;
+            natureDefense = selectedNature.DefenseModifier;
+            natureSpAtk = selectedNature.SpecialAttackModifier;
+            natureSpDef = selectedNature.SpecialDefenseModifier;
+            natureSpeed = selectedNature.SpeedModifier;
+            UpdateStats();
+            CloseNatureModal();
+        }
+    }
+
+    public void OpenAbilityModal()
+    {
+        showAbilityModal = true;
+        tempSelectedAbility = currentAbility;
+        StateHasChanged();
+    }
+
+    public void CloseAbilityModal()
+    {
+        showAbilityModal = false;
+        tempSelectedAbility = "";
+        StateHasChanged();
+    }
+
+    public List<string> GetUniqueAbilities()
+    {
+        var abilities = new List<string>();
+
+        if (!string.IsNullOrEmpty(ability1) && !abilities.Contains(ability1))
+            abilities.Add(ability1);
+
+        if (!string.IsNullOrEmpty(ability2) && !abilities.Contains(ability2))
+            abilities.Add(ability2);
+
+        if (!string.IsNullOrEmpty(abilityHidden) && !abilities.Contains(abilityHidden))
+            abilities.Add(abilityHidden);
+
+        return abilities;
+    }
+
+    public void SelectAbility(string abilityName)
+    {
+        tempSelectedAbility = abilityName;
+        StateHasChanged();
+    }
+
+    public void SaveAbility()
+    {
+        if (!string.IsNullOrEmpty(tempSelectedAbility))
+        {
+            currentAbility = tempSelectedAbility;
+            CloseAbilityModal();
+        }
+    }
+
+    public void OpenSaveConfirmationModal()
+    {
+        showSaveConfirmationModal = true;
+        StateHasChanged();
+    }
+
+    public void CloseSaveConfirmationModal()
+    {
+        showSaveConfirmationModal = false;
+        StateHasChanged();
+    }
+
+    public void ConfirmSave()
+    {
+        try
+        {
+            var saveData = new PokemonSaveData
+            {
+                Natdexnumber = ID,
+                Nickname = name,
+                Type1 = type1,
+                Type2 = type2,
+                CurrentAbility = currentAbility,
+                Nature = nature,
+                HpEV = _hpEV,
+                AtkEV = _atkEV,
+                DefEV = _defEV,
+                SpAtkEV = _spAtkEV,
+                SpDefEV = _spDefEV,
+                SpdEV = _spdEV,
+                Moves = moves,
+                HeldItem = heldItem
+            };
+
+            string json = JsonSerializer.Serialize(saveData, new JsonSerializerOptions { WriteIndented = true });
+            string filename = Path.Combine("savefiles/", $"{memberID}.pkmn");
+            File.WriteAllText(filename, json);
+
+            CloseSaveConfirmationModal();
+            ShowSuccessToast($"{name} configuration saved successfully!");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error saving file: {ex.Message}");
+        }
+    }
+
+    private void ShowSuccessToast(string message)
+    {
+        toastMessage = message;
+        showToast = true;
+        toastTimer?.Dispose();
+
+        toastTimer = new System.Threading.Timer(_ =>
+        {
+            InvokeAsync(async () =>
+            {
+                showToast = false;
+                StateHasChanged();
+            });
+        }, null, 3000, System.Threading.Timeout.Infinite);
+
+        StateHasChanged();
+    }
+}

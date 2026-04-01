@@ -1,0 +1,92 @@
+﻿@inherits LayoutComponentBase
+@using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
+@using System.IO
+@using System.Globalization
+@using System.Threading.Tasks
+@using PokemonChampionsHelperApp.Services
+@using CSV = CsvHelper
+@inject CsvService CsvService
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4">
+            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+@code{
+    protected override async Task OnInitializedAsync()
+    {        
+        if (Pokedex.PokemonDetails.Count == 0)
+        {
+            var csv = File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "pokemondata.csv"));
+
+            var lines = csv.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+
+            for (int i = 1; i < lines.Length - 1; i++)
+            {
+                {
+                    var parts = lines[i].Split(',');
+
+                    Pokedex.PokemonDetails.Add(new Pokemon(
+                        int.Parse(parts[0]),
+                        parts[1],
+                        parts[2], // form stays ""
+                        parts[3],
+                        parts[4],
+                        parts[5],
+                        parts[6],
+                        parts[7],
+                        int.Parse(parts[8]),
+                        int.Parse(parts[9]),
+                        int.Parse(parts[10]),
+                        int.Parse(parts[11]),
+                        int.Parse(parts[12]),
+                        int.Parse(parts[13]),
+                        parts[14]
+                    ));
+                }
+            }
+        }
+
+        if (MoveDex.MoveDetails.Count == 0)
+        {
+            var csv = File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "movedex.csv"));
+            var lines = csv.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+
+            for (int i = 1; i < lines.Length - 1; i++)
+            {
+                var parts = lines[i].Split(',');
+                MoveDex.MoveDetails.Add(new Move(
+                    int.Parse(parts[0]),
+                    parts[1],
+                    parts[2],
+                    parts[3],
+                    parts[4],
+                    int.Parse(parts[5]),
+                    int.Parse(parts[6]),
+                    int.Parse(parts[7]),
+                    int.Parse(parts[8]),
+                    int.Parse(parts[9]),
+                    int.Parse(parts[10]),
+                    parts[11].Split('|').ToList()
+                ));
+            }
+        }
+    }
+}

@@ -1,0 +1,12 @@
+{
+	"TeamID": "000000000000",
+	"TeamName": "Test",
+	"TeamMembers": [
+		"~/savefiles/Incineroar.pkmn",
+		"~/savefiles/Amoonguss.pkmn",
+		"~/savefiles/Dragapult.pkmn",
+		"~/savefiles/Primarina.pkmn",
+		"~/savefiles/Kingambit.pkmn",
+		"~/savefiles/Farigiraf.pkmn"
+	]
+}

@@ -1,0 +1,22 @@
+{
+  "Natdexnumber": 981,
+  "Nickname": "Farigiraf",
+  "Type1": "Normal",
+  "Type2": "Psychic",
+  "CurrentAbility": "Armor Tail",
+  "Gender": "Female",
+  "Nature": "Bold",
+  "HeldItem": "Sitrus Berry",
+  "HpEV": 29,
+  "AtkEV": 0,
+  "DefEV": 1,
+  "SpAtkEV": 30,
+  "SpDefEV": 1,
+  "SpdEV": 5,
+  "Moves": [
+    "Hyper Voice",
+    "Psychic",
+    "Helping Hand",
+    "Trick Room"
+  ]
+}

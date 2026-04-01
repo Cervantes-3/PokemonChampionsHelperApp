@@ -1,0 +1,237 @@
+natdexnum,name,form,type1,type2,ability1,ability2,ability3,basehp,baseatk,basedef,basespatk,basespdef,basespeed,iconid
+3,Venusaur,,Grass,Poison,Overgrow,,Chlorophyll,80,82,83,100,100,80,0003_f00_s0
+3,Venusaur,Mega,Grass,Poison,Thick Fat,,,80,100,123,122,120,80,0003_f01_s0
+6,Charizard,,Fire,Flying,Blaze,,Solar Power,78,84,78,109,85,100,0006_f00_s0
+6,Charizard,Mega X,Fire,Dragon,Tough Claws,,,78,130,111,130,85,100,0003_f01_s0
+6,Charizard,Mega Y,Fire,Flying,Drought,,,78,104,78,159,115,100,0006_f02_s0
+9,Blastoise,,Water,,Torrent,,Rain Dish,79,83,100,85,105,78,0009_f00_s0
+9,Blastoise,Mega,Water,,Mega Launcher,,,79,103,120,135,115,78,0009_f01_s0
+15,Beedrill,,Bug,Poison,Swarm,,Sniper,65,90,40,45,80,75,0015_f00_s0
+15,Beedrill,Mega,Bug,Poison,Adaptability,,,65,150,40,15,80,145,0015_f01_s0
+25,Pikachu,,Electric,,Static,,Lightning Rod,35,55,40,50,50,90,0025_f00_s0
+26,Raichu,,Electric,,Static,,Lightning Rod,60,90,55,90,80,110,0026_f00_s0
+26,Raichu,Mega X,Electric,,,,,60,135,95,90,95,110,0026_f02_s0
+26,Raichu,Mega Y,Electric,,,,,60,100,55,160,80,130,0026_f03_s0
+26,Raichu,Alolan,Electric,Psychic,Surge Surfer,,,60,85,50,95,85,110,0026_f01_s0
+36,Clefable,,Fairy,,Cute Charm,Magic Guard,Unaware,95,70,73,95,90,60
+36,Clefable,Mega,Fairy,Flying,,,,95,80,93,135,110,70
+38,Ninetales,,Fire,,Flash Fire,,Drought,73,76,75,81,100,100
+38,Ninetales,Alolan,Ice,Fairy,Snow Cloak,,Snow Warning,73,67,75,81,100,109
+59,Arcanine,,Fire,,Intimidate,Flash Fire,Justified,90,110,80,100,80,95
+59,Arcanine,Hisuian,Fire,Rock,Intimidate,Flash Fire,Rock Head,95,115,80,95,80,90
+65,Alakazam,,Psychic,,Synchronize,Inner Focus,Magic Guard,55,50,45,135,95,120
+65,Alakazam,Mega,Psychic,,Trace,,,55,50,65,175,105,150
+71,Victreebel,,Grass,Poison,Chlorophyll,,Gluttony,80,105,65,100,70,70
+71,Victreebel,Mega,Grass,Poison,,,,80,125,85,135,95,70
+80,Slowbro,,Water,Psychic,Oblivious,Own Tempo,Regenerator,95,75,110,100,80,30
+80,Slowbro,Mega,Water,Psychic,Shell Armor,,,95,75,180,130,80,30
+80,Slowbro,Galarian,Psychic,Poison,Quick Draw,Own Tempo,Regenerator,95,100,95,100,70,30
+94,Gengar,,Ghost,Poison,Cursed Body,,,60,65,60,130,75,110
+94,Gengar,Mega,Ghost,Poison,Shadow Tag,,,60,65,80,170,95,130
+115,Kangaskhan,,Normal,,Early Bird,Scrappy,Inner Focus,105,95,80,40,80,90
+115,Kangaskhan,Mega,Normal,,Parental Bond,,,105,125,100,60,100,100
+121,Starmie,,Water,Psychic,Natural Cure,Illuminate,Analytic,60,75,85,100,85,115
+121,Starmie,Mega,Water,Psychic,Pure Power,,,60,100,105,130,105,120
+127,Pinsir,,Bug,,Hyper Cutter,Mold Breaker,Moxie,65,125,100,55,70,85
+127,Pinsir,Mega,Bug,Flying,Aerialate,,,65,155,120,65,90,105
+128,Tauros,,Normal,,Intimidate,Anger Point,Sheer Force,75,100,95,40,70,110
+128,Tauros,Combat Breed,Fighting,,Intimidate,Anger Point,Cud Chew,75,110,105,30,70,100
+128,Tauros,Blaze Breed,Fighting,Fire,Intimidate,Anger Point,Cud Chew,75,110,105,30,70,100
+128,Tauros,Aqua Breed,Fighting,Water,Intimidate,Anger Point,Cud Chew,75,110,105,30,70,100
+130,Gyarados,,Water,Flying,Intimidate,,Moxie,95,125,79,60,100,81
+130,Gyarados,Mega,Water,Dark,Mold Breaker,,,95,155,109,70,130,81
+132,Ditto,,Normal,,Limber,,Imposter,48,48,48,48,48,48
+134,Vaporeon,,Water,,Water Absorb,,Hydration,130,65,60,110,95,65
+135,Jolteon,,Electric,,Volt Absorb,,Quick Feet,65,65,60,110,95,130
+136,Flareon,,Fire,,Flash Fire,,Guts,65,130,60,95,110,65
+142,Aerodactyl,,Rock,Flying,Rock Head,Press,Unnerve,80,105,65,60,75,130
+142,Aerodactyl,Mega,Rock,Flying,Tough Claws,,,80,135,85,70,95,150
+143,Snorlax,,Normal,,Immunity,Thick Fat,Gluttony,160,110,65,65,110,30
+149,Dragonite,,Dragon,Flying,Inner Focus,,Multiscale,91,134,95,100,100,80
+149,Dragonite,Mega,Dragon,Flying,Multiscale,,,91,124,115,145,125,100
+154,Meganium,,Grass,,Overgrow,,Leaf Guard,80,82,100,83,100,80
+154,Meganium,Mega,Grass,Fairy,Mega Sol,,,80,92,115,143,115,80
+157,Typhlosion,,Fire,,Blaze,,Flash Fire,78,84,78,109,85,100
+157,Typhlosion,Hisuian,Fire,Ghost,Blaze,,Frisk,73,84,78,119,85,95
+160,Feraligatr,,Water,,Torrent,,Sheer Force,85,105,100,79,83,78
+160,Feraligatr,Mega,Water,Dragon,Dragonize,,,85,160,125,89,93,78
+181,Ampharos,,Electric,,Static,,Plus,90,75,85,115,90,55
+181,Ampharos,Mega,Electric,Dragon,Mold Breaker,,,90,95,105,165,110,45
+184,Azumarill,,Water,Fairy,Thick Fat,Huge Power,Sap Sipper,100,50,80,60,80,50
+186,Politoed,,Water,,Water Absorb,Damp,Drizzle,90,75,75,90,100,70
+196,Espeon,,Psychic,,Synchronize,,Magic Bounce,65,65,60,130,95,110
+197,Umbreon,,Dark,,Synchronize,,Inner Focus,95,65,110,60,130,65
+199,Slowking,,Water,Psychic,Oblivious,Own Tempo,Regenerator,95,75,80,100,110,30
+208,Steelix,,Ground,Steel,Rock Head,Sturdy,Sheer Force,75,85,200,55,65,30
+208,Steelix,Mega,Ground,Steel,Sand Force,,,75,125,230,55,95,30
+212,Scizor,,Bug,Steel,Swarm,Technician,Light Metal,70,130,100,55,80,65
+212,Scizor,Mega,Bug,Steel,Technician,,,70,150,140,65,100,75
+214,Heracross,,Bug,Fighting,Swarm,Guts,Moxie,80,125,75,40,95,85
+214,Heracross,Mega,Bug,Fighting,Skill Link,,,80,185,115,40,105,75
+227,Skarmory,,Steel,Flying,Keen Eye,Sturdy,Weak Armor,65,80,140,40,70,70
+227,Skarmory,Mega,Steel,Flying,,,,65,140,110,40,100,110
+229,Houndoom,,Dark,Fire,Early Bird,Flash Fire,Unnerve,75,90,50,110,80,95
+229,Houndoom,Mega,Dark,Fire,Solar Power,,,75,90,90,140,90,115
+248,Tyranitar,,Rock,Dark,Sand Stream,S,Unnerve,100,134,110,95,100,61
+248,Tyranitar,Mega,Rock,Dark,Sandstream,,,100,164,150,95,120,71
+279,Pelipper,,Water,Flying,Keen Eye,Drizzle,Rain Dish,60,50,100,95,70,65
+282,Gardevoir,,Psychic,Fairy,Synchronize,Trace,Telepathy,68,65,65,125,115,80
+282,Gardevoir,Mega,Psychic,Fairy,Pixilate,,,68,85,65,165,135,100
+302,Sableye,,Ghost,Dark,Keen Eye,Prankster,Stall,50,75,75,65,65,50
+302,Sableye,Mega,Ghost,Dark,Magic Bounce,,,50,85,125,85,115,20
+306,Aggron,,Steel,Rock,Sturdy,Rock Head,Heavy Metal,70,110,180,60,60,50
+306,Aggron,Mega,Steel,,Filter,,,70,140,230,60,80,50
+324,Torkoal,,Fire,,White Smoke,Drought,Shell Armor,70,85,140,85,70,20
+334,Altaria,,Dragon,Flying,Natural Cure,,Cloud Nine,75,70,90,70,105,80
+334,Altaria,Mega,Dragon,Fairy,Pixilate,,,75,110,110,110,105,80
+350,Milotic,,Water,,Marvel Scale,Competitive,Cute Charm,95,60,79,100,125,81
+359,Absol,,Dark,,Pressure,Super Luck,Justified,65,130,60,75,60,75
+359,Absol,Mega,Dark,,Magic Bounce,,,65,150,60,115,60,115
+359,Absol,Mega Z,Dark,Ghost,,,,65,154,60,75,60,151
+376,Metagross,,Steel,Psychic,Clear Body,,Light Metal,80,135,130,95,90,70
+376,Metagross,Mega,Steel,Psychic,Tough Claws,,,80,145,150,105,110,110
+389,Torterra,,Grass,Ground,Overgrow,,Shell Armor,95,109,105,75,85,56
+392,Infernape,,Fire,Fighting,Blaze,,Iron Fist,76,104,71,104,71,108
+395,Empoleon,,Water,Steel,Torrent,,Competitive,84,86,88,111,101,60
+428,Lopunny,,Normal,,Klutz,Cute Charm,Limber,65,76,84,54,96,105
+428,Lopunny,Mega,Normal,Fighting,Scrappy,,,65,136,94,54,96,135
+442,Spiritomb,,Dark,Ghost,Pressure,,Infiltrator,50,92,108,92,108,35
+445,Garchomp,,Dragon,Ground,Sand Veil,,Rough Skin,108,130,95,80,85,102
+445,Garchomp,Mega,Dragon,Ground,Sand Force,,,108,170,115,120,95,92
+445,Garchomp,Mega Z,Dragon,,,,,108,130,85,141,85,151
+448,Lucario,,Fighting,Steel,Steadfast,Inner Focus,Justified,70,110,70,115,70,90
+448,Lucario,Mega,Fighting,Steel,Adaptability,,,70,145,88,140,70,112
+448,Lucario,Mega Z,Fighting,Steel,,,,70,100,70,164,70,151
+450,Hippowdon,,Ground,,Sand Stream,,Sand Force,108,112,118,68,72,47
+460,Abomasnow,,Grass,Ice,Snow Warning,,Soundproof,90,92,75,92,85,60
+460,Abomasnow,Mega,Grass,Ice,Snow Warning,,,90,132,105,132,105,30
+461,Weavile,,Dark,Ice,Pressure,,Pickpocket,70,120,65,45,85,125
+464,Rhyperior,,Ground,Rock,Lightning Rod,Solid Rock,Reckless,115,140,130,55,55,40
+470,Leafeon,,Grass,,Leaf Guard,,Chlorophyll,65,110,130,60,65,95
+471,Glaceon,,Ice,,Snow Cloak,,Ice Body,65,60,110,130,95,65
+472,Gliscor,,Ground,Flying,Hyper Cutter,Sand Veil,Poison Heal,75,95,125,45,75,95
+473,Mamoswine,,Ice,Ground,Oblivious,Snow Cloak,Thick Fat,110,130,80,70,60,80
+475,Gallade,,Psychic,Fighting,Steadfast,Sharpness,Justified,68,125,65,65,115,80
+475,Gallade,Mega,Psychic,Fighting,Inner Focus,,,68,165,95,65,115,110
+478,Froslass,,Ice,Ghost,Snow Cloak,,Cursed Body,70,80,70,80,70,110
+478,Froslass,Mega,Ice,Ghost,Snow Warning,,,70,80,70,140,100,120
+479,Rotom,,Electric,Ghost,Levitate,,,50,50,77,95,77,91
+479,Rotom,Heat,Electric,Fire,Levitate,,,50,65,107,105,107,86
+479,Rotom,Wash,Electric,Water,Levitate,,,50,65,107,105,107,86
+479,Rotom,Mow,Electric,Grass,Levitate,,,50,65,107,105,107,86
+479,Rotom,Frost,Electric,Ice,Levitate,,,50,65,107,105,107,86
+479,Rotom,Fan,Electric,Flying,Levitate,,,50,65,107,105,107,86
+497,Serperior,,Grass,,Overgrow,,Contrary,75,75,95,75,95,113
+500,Emboar,,Fire,Fighting,Blaze,,Reckless,110,123,65,100,65,65
+500,Emboar,Mega,Fire,Fighting,Mold Breaker,,,110,148,75,110,110,75
+503,Samurott,,Water,,Torrent,,Shell Armor,95,100,85,108,70,70
+503,Samurott,Hisuian,Water,Dark,Torrent,,Sharpness,90,108,80,100,65,85
+530,Excadrill,,Ground,Steel,Sand Rush,Sand Force,Mold Breaker,110,135,60,50,65,88
+530,Excadrill,Mega,Ground,Steel,,,,110,165,100,65,65,103
+531,Audino,,Normal,,Healer,Regenerator,Klutz,103,60,86,60,86,50
+531,Audino,Mega,Normal,Fairy,Healer,,,103,60,126,80,126,50
+534,Conkeldurr,,Fighting,,Guts,Sheer Force,Iron Fist,105,140,95,55,65,45
+547,Whimsicott,,Grass,Fairy,Prankster,Infiltrator,Chlorophyll,60,67,85,77,75,116
+553,Krookodile,,Ground,Dark,Intimidate,Moxie,Anger Point,95,117,80,65,70,92
+569,Garbodor,,Poison,,Stench,Weak Armor,Aftermath,80,95,82,60,82,75
+571,Zoroark,,Dark,,Illusion,,,60,105,60,120,60,105
+571,Zoroark,Hisuian,Normal,Ghost,Illusion,,,55,100,60,125,60,110
+584,Vanilluxe,,Ice,,Ice Body,Snow Warning,Weak Armor,71,95,85,110,95,79
+587,Emolga,,Electric,Flying,Static,,Motor Drive,55,75,60,75,60,103
+591,Amoonguss,,Grass,Poison,Effect Spore,,Regenerator,114,85,70,85,80,30
+618,Stunfisk,,Ground,Electric,Static,Limber,Sand Veil,109,66,84,81,99,32
+618,Stunfisk,Galarian,Ground,Steel,Mimicry,,,109,81,99,66,84,32
+623,Golurk,,Ground,Ghost,Iron Fist,Klutz,No Guard,89,124,80,55,80,55
+623,Golurk,Mega,Ground,Ghost,,,,89,159,105,70,105,55
+635,Hydreigon,,Dark,Dragon,Levitate,,,92,105,90,125,90,98
+637,Volcarona,,Bug,Fire,Flame Body,,Swarm,85,60,65,135,105,100
+652,Chesnaught,,Grass,Fighting,Overgrow,,Bulletproof,88,107,122,74,75,64
+652,Chesnaught,Mega,Grass,Fighting,Bulletproof,,,88,137,172,74,115,44
+655,Delphox,,Fire,Psychic,Blaze,,Magician,75,69,72,114,100,104
+655,Delphox,Mega,Fire,Psychic,Levitate,,,75,69,72,159,125,134
+658,Greninja,,Water,Dark,Torrent,,Protean,72,95,67,103,71,122
+658,Greninja,Mega,Water,Dark,Protean,,,72,125,77,133,81,142
+660,Diggersby,,Normal,Ground,Pickup,Cheek Pouch,Huge Power,85,56,77,50,77,78
+663,Talonflame,,Fire,Flying,Flame Body,,Gale Wings,78,81,71,74,69,126
+666,Vivillon,,Bug,Flying,Shield Dust,Compound Eyes,Friend Guard,80,52,50,90,50,89
+670,Floette,Eternal,Fairy,,Flower Veil,,,74,65,67,125,128,92
+670,Floette,Mega,Fairy,,,,,74,85,87,155,148,102
+676,Furfrou,,Normal,,Fur Coat,,,75,80,60,65,90,102
+678,Meowstic,Male,Psychic,,Keen Eye,Infiltrator,Prankster,74,48,76,83,81,104
+678,Meowstic,Female,Psychic,,Keen Eye,Infiltrator,Competitive,74,48,76,83,81,104
+678,Meowstic,Mega,Psychic,,,,,74,48,76,143,101,124
+681,Aegislash,Shield,Ghost,Steel,Stance Change,,,60,50,140,50,140,60
+681,Aegislash,Blade,Ghost,Steel,Stance Change,,,60,140,50,140,50,60
+693,Clawitzer,,Water,,Mega Launcher,,,71,73,88,120,89,59
+697,Tyrantrum,,Rock,Dragon,Strong Jaw,,Rock Head,82,121,119,69,59,71
+699,Aurorus,,Rock,Ice,Refrigerate,,Snow Warning,123,77,72,99,92,58
+700,Sylveon,,Fairy,,Cute Charm,,Pixilate,95,65,65,110,130,60
+701,Hawlucha,,Fighting,Flying,Limber,Unburden,Mold Breaker,78,92,75,74,63,118
+701,Hawlucha,Mega,Fighting,Flying,,,,78,137,100,74,93,118
+706,Goodra,,Dragon,,Sap Sipper,Hydration,Gooey,90,100,70,110,150,80
+707,Klefki,,Steel,Fairy,Prankster,,Magician,57,80,91,80,87,75
+711,Gourgeist,Small Size,Ghost,Grass,Pickup,Frisk,Insomnia,65,90,122,58,75,84
+711,Gourgeist,Average Size,Ghost,Grass,Pickup,Frisk,Insomnia,55,85,122,58,75,99
+711,Gourgeist,Large Size,Ghost,Grass,Pickup,Frisk,Insomnia,75,95,122,58,75,69
+711,Gourgeist,Super Size,Ghost,Grass,Pickup,Frisk,Insomnia,85,100,122,58,75,54
+715,Noivern,,Flying,Dragon,Frisk,Infiltrator,Telepathy,85,70,80,97,80,123
+724,Decidueye,,Grass,Ghost,Overgrow,,Long Reach,78,107,75,100,100,70
+724,Decidueye,Hisuian,Grass,Fighting,Overgrow,,Scrappy,88,112,80,95,95,60
+727,Icineroar,,Fire,Dark,Blaze,,Intimidate,95,115,90,80,90,60
+730,Primarina,,Water,Fairy,Torrent,,Liquid Voice,80,74,74,126,116,60
+733,Toucannon,,Normal,Flying,Keen Eye,Skill Link,Sheer Force,80,120,75,75,75,60
+740,Crabomniable,,Fighting,Ice,Hyper Cutter,Iron Fist,Anger Point,97,132,77,62,67,43
+740,Crabomniable,Mega,Fighting,Ice,,,,97,157,122,62,107,33
+745,Lycanroc,Midday,Rock,,Keen Eye,Sand Rush,Steadfast,75,115,65,55,65,112
+745,Lycanroc,Dusk,Rock,,Tough Claws,,,75,117,65,55,65,110
+745,Lycanroc,Midnight,Rock,,Keen Eye,Vital Spirit,No Guard,85,115,75,55,75,82
+748,Toxapex,,Poison,Water,Merciless,Limber,Regenerator,50,63,152,53,142,35
+750,Mudsdale,,Ground,,Own Tempo,Stamina,Inner Focus,100,125,100,55,85,35
+752,Araquanid,,Water,Bug,Water Bubble,,Water Absorb,68,70,92,50,132,42
+763,Tsareena,,Grass,,Leaf Guard,Queenly Majesty,Sweet Veil,72,120,98,50,98,72
+765,Oranguru,,Normal,Psychic,Inner Focus,Telepathy,Symbiosis,90,60,80,90,110,60
+778,Mimikyu,,Ghost,Fairy,Disguise,,,55,90,80,50,105,96
+780,Drampa,,Normal,Dragon,Berserk,Sap Sipper,Cloud Nine,78,60,85,135,91,36
+780,Drampa,Mega,Normal,Dragon,,,,78,85,110,160,116,36
+784,Kommo-o,,Dragon,Fighting,Bulletproof,Soundproof,Overcoat,75,110,125,100,105,85
+823,Corviknight,,Flying,Steel,Pressure,Unnerve,Mirror Armor,98,87,105,53,85,67
+844,Sandaconda,,Ground,,Sand Spit,Shed Skin,Sand Veil,72,107,125,65,70,71
+855,Polteageist,,Ghost,,Weak Armor,,Cursed Body,60,65,65,134,114,70
+858,Hatterene,,Psychic,Fairy,Healer,Anticipation,Magic Bounce,57,90,95,136,103,29
+861,Grimmsnarl,,Dark,Fairy,Prankster,Frisk,Pickpocket,95,120,65,95,75,60
+866,Mr. Rime,,Psychic,Ice,Tangled Feet,Screen Cleaner,Ice Body,80,85,75,110,100,70
+867,Runerigus,,Ghost,Ground,Wandering Spirit,,,58,95,145,50,105,30
+869,Alcremie,,Fairy,,Sweet Veil,,Aroma Veil,65,60,75,110,121,64
+877,Morpekko,,Electric,Dark,Hunger Switch,,,58,95,58,70,58,97
+887,Dragapult,,Dragon,Ghost,Clear Body,Infiltrator,Cursed Body,88,120,75,100,75,142
+900,Kleavor,,Bug,Rock,Swarm,Sheer Force,Sharpness,70,135,95,45,70,85
+901,Ursaluna,,Ground,Normal,Guts,Bulletproof,Unnerve,130,140,105,45,80,50
+902,Basculegion,Male,Water,Ghost,Swift Swim,Adaptability,Mold Breaker,120,112,65,80,75,78
+902,Basculegion,Female,Water,Ghost,Swift Swim,Adaptability,Mold Breaker,120,92,65,100,75,78
+903,Sneasler,,Fighting,Poison,Pressure,Unburden,Poison Touch,80,130,60,40,80,120
+908,Meowscarada,,Grass,Dark,Overgrow,,Protean,76,110,70,81,70,123
+911,Skeledirge,,Fire,Ghost,Blaze,,Unaware,1004,75,100,110,75,66
+914,Quaquaval,,Water,Fighting,Torrent,,Moxie,85,120,80,85,75,85
+923,Pawmot,,Electric,Fighting,Volt Absorb,Natural Cure,Iron Fist,70,115,70,70,60,105
+925,Maushold,,Normal,,Friend Guard,Cheek Pouch,Technician,74,75,70,65,75,111
+934,Garganacl,,Rock,,Purifying Salt,Sturdy,Clear Body,100,100,130,45,90,35
+936,Armarouge,,Fire,Psychic,Flash Fire,,Weak Armor,85,60,100,125,80,75
+937,Ceruledge,,Fire,Ghost,Flash Fire,,Weak Armor,75,125,80,60,100,85
+952,Scovillain,,Grass,Fire,Chrlorophyll,Insomnia,Moody,65,108,65,108,65,75
+952,Scovillain,Mega,Grass,Fire,,,,65,138,85,138,85,75
+959,Tinkaton,,Fairy,Steel,Mold Breaker,Own Tempo,Pickpocket,85,75,77,70,105,94
+964,Palafin,Zero,Water,,Zero to Hero,,,100,70,72,53,62,100
+964,Palafin,Hero,Water,,Zero to Hero,,,100,160,97,106,87,100
+968,Orthworm,,Steel,,Earth Eater,,Sand Veil,70,85,145,60,55,65
+970,Glimmora,,Rock,Poison,Toxic Debris,,Corrosion,83,55,90,130,81,86
+970,Glimmora,Mega,Rock,Poison,,,,83,90,105,150,96,101
+977,Dondozo,,Water,,Unaware,Oblivious,Water Veil,150,100,115,65,65,35
+978,Tatsugiri,Curly,Water,Dragon,Commander,,Storm Drain,68,50,60,120,95,82
+978,Tatsugiri,Stretchy,Water,Dragon,Commander,,Storm Drain,68,50,60,120,95,82
+978,Tatsugiri,Droopy,Water,Dragon,Commander,,Storm Drain,68,50,60,120,95,82
+978,Tatsugiri,Mega,Water,Dragon,,,,68,65,90,135,125,92
+981,Farigiraf,,Normal,Psychic,Cud Chew,Armor Tail,Sap Sipper,120,90,70,110,70,60
+983,Kingambit,,Dark,Steel,Defiant,Supreme Overlord,Pressure,100,135,120,60,85,50
+1013,Sinistcha,,Grass,Ghost,Hospitality,,Heatproof,71,60,106,121,80,70
+1018,Archaludon,,Steel,Dragon,Stamina,Sturdy,Stalwart,90,105,130,125,65,85
+1019,Hydrapple,,Grass,Dragon,Supersweet Syrup,Regenerator,Sticky Hold,106,80,110,120,80,44

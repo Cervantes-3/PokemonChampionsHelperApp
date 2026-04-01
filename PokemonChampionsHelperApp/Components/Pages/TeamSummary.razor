@@ -1,0 +1,80 @@
+﻿@page "/team-summary/{TeamID}"
+@using System.Text.Json
+@using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
+@inject ProtectedSessionStorage Session
+<h3>Team Summary</h3>
+
+<h1>@TeamID - @Team.TeamName</h1>
+
+@foreach (TeamMember member in Team.TeamMembers)
+{
+    string type1url = $"icons/type/{@Pokedex.PokemonDetails.Where(p => p.NatDexNumber == member.Natdexnumber).FirstOrDefault().Type1.ToLower()}.svg";
+    string type2url = $"icons/type/{@Pokedex.PokemonDetails.Where(p => p.NatDexNumber == member.Natdexnumber).FirstOrDefault().Type2.ToLower()}.svg";
+    string idstring = member.Natdexnumber.ToString();
+    if (member.Natdexnumber < 10)
+    {
+        idstring = "000" + idstring;
+    }
+    else if (member.Natdexnumber < 100)
+    {
+        idstring = "00" + idstring;
+    }
+    else if (member.Natdexnumber < 1000)
+    {
+        idstring = "0" + idstring;
+    }
+    string iconurl = $"icons/pokemon/icon" + idstring + "_f00_s0.png";
+    string memberID = member.FilePath.Substring(10, member.FilePath.Length - 15);
+    <a href="/Training/@memberID">
+        <table>
+            <tr>
+                <td rowspan="3"><img src=@iconurl /></td>
+                <td>@member.Nickname</td>
+                <td>@member.Gender</td>
+                <td><img src="@type1url" width="20" /></td>
+                <td><img src="@type2url" width="20" /></td>
+            </tr>
+            <tr>
+                <td>@member.HeldItem</td>
+                <td>@member.Ability</td>
+                <td colspan="2">@member.Nature</td>
+            </tr>
+            <tr>
+                <td>@member.Moves[0]</td>
+                <td>@member.Moves[1]</td>
+                <td>@member.Moves[2]</td>
+                <td>@member.Moves[3]</td>
+            </tr>
+        </table>
+    </a>
+}
+
+@code {
+    [Parameter]
+    public string TeamID { get; set; }
+
+    public List<Team> TeamsList { get; set; }
+    public Team Team { get; set; }
+
+    protected override Task OnInitializedAsync()
+    {
+        TeamsList = new List<Team>();
+        LoadSaveFiles();
+
+        return base.OnInitializedAsync();
+    }
+
+    private void LoadSaveFiles()
+    {
+        string appDirectory = AppDomain.CurrentDomain.BaseDirectory;
+        string[] teamFiles = Directory.GetFiles(appDirectory, "*.team");
+        string[] pkmnFiles = Directory.GetFiles(appDirectory, "*.pkmn");
+
+        for (int i = 0; i < teamFiles.Length; i++)
+        {
+            TeamsList.Add(JsonSerializer.Deserialize<Team>(File.ReadAllTextAsync(teamFiles[0]).Result));
+        }
+
+        Team = TeamsList.Where(t => t.TeamID == TeamID).FirstOrDefault();
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "Natdexnumber": 727,
+  "Nickname": "Incineroar",
+  "Type1": "Fire",
+  "Type2": "Dark",
+  "CurrentAbility": "Intimidate",
+  "Gender": "Male",
+  "Nature": "Careful",
+  "HeldItem": "Safety Goggles",
+  "HpEV": 32,
+  "AtkEV": 1,
+  "DefEV": 14,
+  "SpAtkEV": 0,
+  "SpDefEV": 18,
+  "SpdEV": 1,
+  "Moves": [
+    "Fake Out",
+    "Flare Blitz",
+    "Parting Shot",
+    "Darkest Lariat"
+  ]
+}
